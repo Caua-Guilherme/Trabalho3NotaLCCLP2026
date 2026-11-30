@@ -9,6 +9,9 @@ public class Cliente {
     private Endereco Endereco ;
     private Email Email ;
 
+    public Cliente(){
+    }
+
     public Cliente(String nome, CPF CPF, Telefone Telefone, Endereco Endereco, Email Email) {
         this.nome = nome;
         this.CPF = CPF;
