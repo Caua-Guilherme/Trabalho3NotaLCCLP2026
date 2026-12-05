@@ -1,18 +1,17 @@
 package AgendamentoHorarios;
 
+import javax.sql.rowset.serial.SerialStruct;
+import java.util.ArrayList;
 import java.util.List;
 
 public class Cliente {
     private String nome ;
-    private CPF CPF ;
-    private List<Telefones> Telefones ;
+    private String CPF ;
+    private List<Telefone> Telefones = new ArrayList<>() ;
     private Endereco Endereco ;
-    private Email Email ;
+    private String Email ;
 
-    public Cliente(){
-    }
-
-    public Cliente(String nome, CPF CPF, Telefone Telefone, Endereco Endereco, Email Email) {
+        public Cliente(String nome, String CPF, List<Telefone> Telefones, Endereco Endereco, String Email) {
         this.nome = nome;
         this.CPF = CPF;
         this.Telefones = Telefones;
@@ -20,11 +19,11 @@ public class Cliente {
         this.Email = Email;
     }
     public Cliente() {
-    }   public CPF getCPF() {
+    }   public String getCPF() {
         return CPF;
     }
 
-    public void setCPF(CPF CPF) {
+    public void setCPF(String CPF) {
         this.CPF = CPF;
     }
 
@@ -41,24 +40,25 @@ public class Cliente {
     }
 
     public void setEndereco(Endereco endereco) {
-        Endereco = endereco;
+        this.Endereco = endereco;
     }
 
-    public List<Telefones> getTelefones() {
+    public List<Telefone> getTelefones() {
         return Telefones;
     }
 
-    public void setTelefones(List<Telefones> telefones) {
+    public void setTelefones(List<Telefone> telefones) {
         Telefones = telefones;
     }
 
-    public Email getEmail() {
+    public String getEmail() {
         return Email;
     }
 
-    public void setEmail(Email email) {
-        Email = email;
+    public void setEmail(String email) {
+        this.Email = email;
     }
+
 
     @Override
     public String toString() {

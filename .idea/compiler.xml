@@ -6,7 +6,7 @@
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
-        <module name="Trabalho3NotaLCCLP2026" />
+        <module name="aulaPOO11Nov25_ayla" />
       </profile>
     </annotationProcessing>
   </component>

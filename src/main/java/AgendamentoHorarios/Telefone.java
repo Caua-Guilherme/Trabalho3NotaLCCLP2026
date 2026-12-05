@@ -1,18 +1,24 @@
 package AgendamentoHorarios;
 
 public class Telefone {
-    private String telefone;
+    private String Telefone;
 
-    public Telefone(String telefone) {
-        this.telefone = telefone;
+    public Telefone(String telefone){
+        this.Telefone = telefone;
     }
-    public Telefone() {}
+
     public String getTelefone() {
-        return telefone;
+        return Telefone;
     }
-    public void setTelefone(String telefone) {}
+
+    public void setTelefone(String telefone) {
+        Telefone = telefone;
+    }
+
     @Override
     public String toString() {
-        return "Telefone{" + "telefone=" + telefone + '}';
+        return "Telefone{" +
+                "Telefone='" + Telefone + '\'' +
+                '}';
     }
 }
