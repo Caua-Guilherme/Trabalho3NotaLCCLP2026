@@ -6,6 +6,6 @@ public void removerCliente(String nome,String cpf)throws  ClienteNaoExisteExcept
 public String procurarCliente(String nome, String cpf)throws  ClienteNaoExisteException;
 public String procurarTelefoneCliente(String nome,String cpf)throws  ClienteNaoExisteException;
 public String procurarEmailCliente(String nome, String cpf)throws  ClienteNaoExisteException;
-public String procurarEnderecoCliente(String nome, String cpf)throws  ClienteNaoExisteException;
+public Endereco procurarEnderecoCliente(String nome, String cpf)throws  ClienteNaoExisteException;
 
 }

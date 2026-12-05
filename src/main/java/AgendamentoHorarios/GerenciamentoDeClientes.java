@@ -40,8 +40,8 @@ public abstract class GerenciamentoDeClientes implements MinhaCentralDeClientes{
     }
 
     @Override
-    public String procurarEnderecoCliente(String nome, String cpf) throws ClienteNaoExisteException {
-        return String.valueOf(buscar(nome, cpf).getEndereco());
+    public Endereco procurarEnderecoCliente(String nome, String cpf) throws ClienteNaoExisteException {
+        return buscar(nome, cpf).getEndereco();
     }
 
     private Cliente buscar(String nome, String cpf) throws ClienteNaoExisteException {

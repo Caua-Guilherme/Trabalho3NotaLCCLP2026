@@ -1,6 +1,5 @@
 package AgendamentoHorarios;
 
-import javax.sql.rowset.serial.SerialStruct;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -18,7 +17,7 @@ public class Cliente {
         this.Endereco = Endereco;
         this.Email = Email;
     }
-    public Cliente() {
+    public Cliente(String nome, String cpf, String ler, String lerred, String email) {
     }   public String getCPF() {
         return CPF;
     }
@@ -58,6 +57,8 @@ public class Cliente {
     public void setEmail(String email) {
         this.Email = email;
     }
+
+
 
 
     @Override
