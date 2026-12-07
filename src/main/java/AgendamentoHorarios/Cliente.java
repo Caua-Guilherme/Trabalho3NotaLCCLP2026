@@ -17,7 +17,7 @@ public class Cliente {
         this.endereco = Endereco;
         this.email = Email;
     }
-    public Cliente(String nome, String cpf, String ler, String lerred, String email) {
+    public Cliente(String nome, String cpf, String ler, Endereco endereco, String email) {
     }   public String getCPF() {
         return cpf;
     }
@@ -42,8 +42,8 @@ public class Cliente {
         this.endereco = endereco;
     }
 
-    public List<Telefone> getTelefones() {
-        return telefones;
+    public String getTelefones() {
+        return telefones.toString();
     }
 
     public void setTelefones(List<Telefone> telefones) {

@@ -10,17 +10,17 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JOptionPane;
 
-public class GerenciaDeHorarios implements MinhaCentralDeClientes {
+public class GerenciamentoDeClientes implements MinhaCentralDeClientes {
 
     private static final String ARQUIVO = "clientes.txt";
 
     private final List<Cliente> clientes = new ArrayList<>();
 
-    public GerenciaDeHorarios() {
+    public GerenciamentoDeClientes() {
         carregar(); // recupera os clientes gravados da última execução
     }
 
-    // ---------- Persistência ----------
+
 
     private void carregar() {
         File arquivo = new File(ARQUIVO);
@@ -46,9 +46,9 @@ public class GerenciaDeHorarios implements MinhaCentralDeClientes {
         try (BufferedWriter bw = new BufferedWriter(
                 new FileWriter(ARQUIVO, StandardCharsets.UTF_8))) {
             for (Cliente c : clientes) {
-                bw.write(limpar(c.getNome()) + ";" + limpar(c.getCpf()) + ";"
-                        + limpar(c.getTelefone()) + ";" + limpar(c.getEmail()) + ";"
-                        + limpar(c.getEndereco()));
+                bw.write((c.getNome()) + ";" + (c.getCPF()) + ";"
+                        + (c.getTelefones()) + ";" + (c.getEmail()) + ";"
+                        + (c.getEndereco()));
                 bw.newLine();
             }
         } catch (IOException e) {
@@ -56,17 +56,12 @@ public class GerenciaDeHorarios implements MinhaCentralDeClientes {
         }
     }
 
-    // ";" é o separador, então não pode aparecer dentro de um campo
-    private static String limpar(String texto) {
-        return texto.replace(";", ",");
-    }
 
-    // ---------- Interface ----------
 
     @Override
     public void cadastrarCliente(Cliente cliente) throws ClienteJaExisteException {
         for (Cliente c : clientes) {
-            if (c.getCpf().equals(cliente.getCpf())) {
+            if (c.getCPF().equals(cliente.getCPF())) {
                 throw new ClienteJaExisteException("Já existe um cliente com esse CPF.");
             }
         }
@@ -88,7 +83,7 @@ public class GerenciaDeHorarios implements MinhaCentralDeClientes {
 
     @Override
     public String procurarTelefoneCliente(String nome, String cpf) throws ClienteNaoExisteException {
-        return buscar(nome, cpf).getTelefone();
+        return buscar(nome, cpf).getTelefones();
     }
 
     @Override
@@ -97,20 +92,20 @@ public class GerenciaDeHorarios implements MinhaCentralDeClientes {
     }
 
     @Override
-    public String procurarEnderecoCliente(String nome, String cpf) throws ClienteNaoExisteException {
+    public Endereco procurarEnderecoCliente(String nome, String cpf) throws ClienteNaoExisteException {
         return buscar(nome, cpf).getEndereco();
     }
 
     private Cliente buscar(String nome, String cpf) throws ClienteNaoExisteException {
         for (Cliente c : clientes) {
-            if (c.getCpf().equals(cpf) && c.getNome().equalsIgnoreCase(nome)) {
+            if (c.getCPF().equals(cpf) && c.getNome().equalsIgnoreCase(nome)) {
                 return c;
             }
         }
         throw new ClienteNaoExisteException("Cliente não encontrado.");
     }
 
-    // ---------- Interface com o usuário ----------
+
 
     private static String ler(String mensagem) {
         String texto = JOptionPane.showInputDialog(mensagem);
@@ -121,8 +116,12 @@ public class GerenciaDeHorarios implements MinhaCentralDeClientes {
         JOptionPane.showMessageDialog(null, mensagem);
     }
 
+    private static void mostrarEndereco(Endereco mensagem) {
+        JOptionPane.showMessageDialog(null, mensagem);
+    }
+
     public static void main(String[] args) {
-        GerenciaDeHorarios central = new GerenciaDeHorarios();
+        GerenciamentoDeClientes central = new GerenciamentoDeClientes();
         boolean keep = true;
 
         while (keep) {
@@ -156,7 +155,7 @@ public class GerenciaDeHorarios implements MinhaCentralDeClientes {
                         mostrar(central.procurarEmailCliente(ler("Nome:"), ler("CPF:")));
                         break;
                     case "6":
-                        mostrar(central.procurarEnderecoCliente(ler("Nome:"), ler("CPF:")));
+                        mostrarEndereco(central.procurarEnderecoCliente(ler("Nome:"), ler("CPF:")));
                         break;
                     case "7":
                     case "": // Cancelar ou vazio
