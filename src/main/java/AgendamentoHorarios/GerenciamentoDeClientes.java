@@ -1,4 +1,5 @@
 package AgendamentoHorarios;
+
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -17,7 +18,7 @@ public class GerenciamentoDeClientes implements MinhaCentralDeClientes {
     private final List<Cliente> clientes = new ArrayList<>();
 
     public GerenciamentoDeClientes() {
-        carregar(); // recupera os clientes gravados da última execução
+        carregar();
     }
 
 
@@ -25,17 +26,25 @@ public class GerenciamentoDeClientes implements MinhaCentralDeClientes {
     private void carregar() {
         File arquivo = new File(ARQUIVO);
         if (!arquivo.exists()) {
-            return; // primeira execução: ainda não há arquivo
+            return;
         }
 
         try (BufferedReader br = new BufferedReader(
                 new FileReader(arquivo, StandardCharsets.UTF_8))) {
             String linha;
             while ((linha = br.readLine()) != null) {
-                String[] p = linha.split(";", -1); // -1 mantém campos vazios
-                if (p.length == 5) {
-                    clientes.add(new Cliente(p[0], p[1], p[2], p[3], p[4]));
+                String[] p = linha.split(";", -1);
+                if (p.length != 5) {
+                    continue;
                 }
+                List<Telefone> tels = new ArrayList<>();
+                for (String t : p[2].split(",")) {
+                    if (!t.trim().isEmpty()) {
+                        tels.add(new Telefone(t.trim()));
+                    }
+                }
+                Endereco end = Endereco.fromArquivo(p[4]);
+                clientes.add(new Cliente(p[0], p[1], tels, end, p[3]));
             }
         } catch (IOException e) {
             mostrar("Erro ao ler o arquivo: " + e.getMessage());
@@ -46,14 +55,25 @@ public class GerenciamentoDeClientes implements MinhaCentralDeClientes {
         try (BufferedWriter bw = new BufferedWriter(
                 new FileWriter(ARQUIVO, StandardCharsets.UTF_8))) {
             for (Cliente c : clientes) {
-                bw.write((c.getNome()) + ";" + (c.getCPF()) + ";"
-                        + (c.getTelefones()) + ";" + (c.getEmail()) + ";"
-                        + (c.getEndereco()));
+                StringBuilder tels = new StringBuilder();
+                for (Telefone t : c.getTelefones()) {
+                    if (tels.length() > 0) {
+                        tels.append(",");
+                    }
+                    tels.append(t.getNumero().replaceAll("[;|,]", " ").trim());
+                }
+                bw.write(limpar(c.getNome()) + ";" + c.getCPF() + ";"
+                        + tels + ";" + limpar(c.getEmail()) + ";"
+                        + c.getEndereco().toArquivo());
                 bw.newLine();
             }
         } catch (IOException e) {
             mostrar("Erro ao gravar o arquivo: " + e.getMessage());
         }
+    }
+
+    private static String limpar(String s) {
+        return s == null ? "" : s.replace(";", " ").trim();
     }
 
 
@@ -83,7 +103,18 @@ public class GerenciamentoDeClientes implements MinhaCentralDeClientes {
 
     @Override
     public String procurarTelefoneCliente(String nome, String cpf) throws ClienteNaoExisteException {
-        return buscar(nome, cpf).getTelefones();
+        List<Telefone> tels = buscar(nome, cpf).getTelefones();
+        if (tels.isEmpty()) {
+            return "Nenhum telefone cadastrado.";
+        }
+        StringBuilder sb = new StringBuilder();
+        for (Telefone t : tels) {
+            if (sb.length() > 0) {
+                sb.append(", ");
+            }
+            sb.append(t.getNumero());
+        }
+        return sb.toString();
     }
 
     @Override
@@ -96,9 +127,10 @@ public class GerenciamentoDeClientes implements MinhaCentralDeClientes {
         return buscar(nome, cpf).getEndereco();
     }
 
-    private Cliente buscar(String nome, String cpf) throws ClienteNaoExisteException {
+    public Cliente buscar(String nome, String cpf) throws ClienteNaoExisteException {
+        String cpfNormalizado = Cliente.normalizarCpf(cpf);
         for (Cliente c : clientes) {
-            if (c.getCPF().equals(cpf) && c.getNome().equalsIgnoreCase(nome)) {
+            if (c.getCPF().equals(cpfNormalizado) && c.getNome().equalsIgnoreCase(nome)) {
                 return c;
             }
         }
@@ -107,66 +139,17 @@ public class GerenciamentoDeClientes implements MinhaCentralDeClientes {
 
 
 
-    private static String ler(String mensagem) {
-        String texto = JOptionPane.showInputDialog(mensagem);
-        return texto == null ? "" : texto.trim();
+    public Cliente buscarPorCpf(String cpf) throws ClienteNaoExisteException {
+        String cpfNormalizado = Cliente.normalizarCpf(cpf);
+        for (Cliente c : clientes) {
+            if (c.getCPF().equals(cpfNormalizado)) {
+                return c;
+            }
+        }
+        throw new ClienteNaoExisteException("Cliente não encontrado.");
     }
 
     private static void mostrar(String mensagem) {
         JOptionPane.showMessageDialog(null, mensagem);
-    }
-
-    private static void mostrarEndereco(Endereco mensagem) {
-        JOptionPane.showMessageDialog(null, mensagem);
-    }
-
-    public static void main(String[] args) {
-        GerenciamentoDeClientes central = new GerenciamentoDeClientes();
-        boolean keep = true;
-
-        while (keep) {
-            String opt = ler("1. Cadastrar cliente\n2. Remover cliente\n"
-                    + "3. Procurar cliente\n4. Ver telefone\n5. Ver e-mail\n"
-                    + "6. Ver endereço\n7. Sair");
-            try {
-                switch (opt) {
-                    case "1":
-                        String nome = ler("Nome:");
-                        String cpf = ler("CPF:");
-                        if (nome.isEmpty() || cpf.isEmpty()) {
-                            mostrar("Nome e CPF são obrigatórios.");
-                            break;
-                        }
-                        central.cadastrarCliente(new Cliente(nome, cpf,
-                                ler("Telefone:"), ler("E-mail:"), ler("Endereço:")));
-                        mostrar("Cliente cadastrado!");
-                        break;
-                    case "2":
-                        central.removerCliente(ler("Nome:"), ler("CPF:"));
-                        mostrar("Cliente removido!");
-                        break;
-                    case "3":
-                        mostrar(central.procurarCliente(ler("Nome:"), ler("CPF:")));
-                        break;
-                    case "4":
-                        mostrar(central.procurarTelefoneCliente(ler("Nome:"), ler("CPF:")));
-                        break;
-                    case "5":
-                        mostrar(central.procurarEmailCliente(ler("Nome:"), ler("CPF:")));
-                        break;
-                    case "6":
-                        mostrarEndereco(central.procurarEnderecoCliente(ler("Nome:"), ler("CPF:")));
-                        break;
-                    case "7":
-                    case "": // Cancelar ou vazio
-                        keep = false;
-                        break;
-                    default:
-                        mostrar("Opção inválida!");
-                }
-            } catch (ClienteJaExisteException | ClienteNaoExisteException e) {
-                mostrar(e.getMessage());
-            }
-        }
     }
 }
