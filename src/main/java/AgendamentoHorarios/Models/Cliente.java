@@ -1,4 +1,4 @@
-package AgendamentoHorarios;
+package AgendamentoHorarios.Models;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,4 +1,4 @@
-package AgendamentoHorarios;
+package AgendamentoHorarios.Models;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;

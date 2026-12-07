@@ -1,4 +1,4 @@
-package AgendamentoHorarios;
+package AgendamentoHorarios.Exceptions;
 
 public class CpfInvalidoException extends Exception {
     public CpfInvalidoException(String a) {

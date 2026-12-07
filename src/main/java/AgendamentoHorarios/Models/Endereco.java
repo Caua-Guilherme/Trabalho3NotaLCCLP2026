@@ -1,4 +1,4 @@
-package AgendamentoHorarios;
+package AgendamentoHorarios.Models;
 
 public class Endereco {
     private String numero;

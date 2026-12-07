@@ -1,4 +1,9 @@
-package AgendamentoHorarios;
+package AgendamentoHorarios.Models.Interfaces;
+
+import AgendamentoHorarios.Exceptions.ClienteJaExisteException;
+import AgendamentoHorarios.Exceptions.ClienteNaoExisteException;
+import AgendamentoHorarios.Models.Cliente;
+import AgendamentoHorarios.Models.Endereco;
 
 public interface MinhaCentralDeClientes {
     void cadastrarCliente(Cliente cliente) throws ClienteJaExisteException;

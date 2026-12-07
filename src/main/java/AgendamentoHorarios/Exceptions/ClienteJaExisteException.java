@@ -1,4 +1,4 @@
-package AgendamentoHorarios;
+package AgendamentoHorarios.Exceptions;
 
 public class ClienteJaExisteException extends Exception {
     public ClienteJaExisteException(String message) {
