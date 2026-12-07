@@ -5,25 +5,25 @@ import java.util.List;
 
 public class Cliente {
     private String nome ;
-    private String CPF ;
-    private List<Telefone> Telefones = new ArrayList<>() ;
-    private Endereco Endereco ;
-    private String Email ;
+    private String cpf ;
+    private List<Telefone> telefones = new ArrayList<>() ;
+    private Endereco endereco ;
+    private String email ;
 
         public Cliente(String nome, String CPF, List<Telefone> Telefones, Endereco Endereco, String Email) {
         this.nome = nome;
-        this.CPF = CPF;
-        this.Telefones = Telefones;
-        this.Endereco = Endereco;
-        this.Email = Email;
+        this.cpf = CPF;
+        this.telefones = Telefones;
+        this.endereco = Endereco;
+        this.email = Email;
     }
     public Cliente(String nome, String cpf, String ler, String lerred, String email) {
     }   public String getCPF() {
-        return CPF;
+        return cpf;
     }
 
     public void setCPF(String CPF) {
-        this.CPF = CPF;
+        this.cpf = CPF;
     }
 
     public String getNome() {
@@ -35,27 +35,27 @@ public class Cliente {
     }
 
     public Endereco getEndereco() {
-        return Endereco;
+        return endereco;
     }
 
     public void setEndereco(Endereco endereco) {
-        this.Endereco = endereco;
+        this.endereco = endereco;
     }
 
     public List<Telefone> getTelefones() {
-        return Telefones;
+        return telefones;
     }
 
     public void setTelefones(List<Telefone> telefones) {
-        Telefones = telefones;
+        telefones = telefones;
     }
 
     public String getEmail() {
-        return Email;
+        return email;
     }
 
     public void setEmail(String email) {
-        this.Email = email;
+        this.email = email;
     }
 
 
@@ -65,9 +65,9 @@ public class Cliente {
     public String toString() {
         return "Cliente{" +
                 "nome='" + nome + '\'' +
-                ", Telefones=" + Telefones +
-                ", Endereco=" + Endereco +
-                ", Email=" + Email +
+                ", Telefones=" + telefones +
+                ", Endereco=" + endereco +
+                ", Email=" + email +
                 '}';
     }
 }
