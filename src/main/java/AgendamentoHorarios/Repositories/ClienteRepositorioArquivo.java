@@ -94,7 +94,7 @@ public class ClienteRepositorioArquivo implements ClienteRepositorio {
         }
     }
 
-    /** Linhas malformadas são ignoradas. */
+
     private Optional<Cliente> converter(String linha) {
         String[] p = linha.split(SEPARADOR_CAMPO, -1);
         if (p.length != TOTAL_CAMPOS) {

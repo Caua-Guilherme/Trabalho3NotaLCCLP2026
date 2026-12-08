@@ -12,6 +12,5 @@ public interface AgendamentoRepositorio {
 
     boolean remover(HorarioAgd agendamento);
 
-    /** @return true se removeu ao menos um agendamento. */
     boolean removerPorCpf(String cpf);
 }

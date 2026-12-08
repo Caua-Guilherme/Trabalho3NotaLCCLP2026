@@ -70,7 +70,7 @@ public class MenuDialogo {
                 default: break;
             }
         } catch (OperacaoCancelada cancelada) {
-            // o usuário desistiu: volta ao menu sem mensagem
+
         } catch (ClienteJaExisteException | ClienteNaoExisteException
                  | HorarioIndisponivelException | RepositorioException
                  | IllegalArgumentException e) {
@@ -78,7 +78,7 @@ public class MenuDialogo {
         }
     }
 
-    // ---------- clientes ----------
+
 
     private void cadastrarCliente() throws ClienteJaExisteException {
         String nome = dialogos.textoObrigatorio("Nome:");
@@ -120,8 +120,6 @@ public class MenuDialogo {
         agendamentos.removerDoCliente(c.getCPF());
         dialogos.info("Cliente removido.");
     }
-
-    // ---------- agendamentos ----------
 
     private void agendar() throws ClienteNaoExisteException, HorarioIndisponivelException {
         Cliente cliente = identificarCliente();
@@ -184,7 +182,6 @@ public class MenuDialogo {
         }
     }
 
-    // ---------- auxiliares ----------
 
     private Cliente identificarCliente() throws ClienteNaoExisteException {
         String nome = dialogos.textoObrigatorio("Nome do cliente:");
@@ -207,11 +204,7 @@ public class MenuDialogo {
         return lista;
     }
 
-    /**
-     * ATENÇÃO: único ponto que depende do formato da sua classe Endereco, que não
-     * recebi. Troque pela construção real (ex.: perguntar rua, número... e usar
-     * new Endereco(...)).
-     */
+
     private Endereco criarEndereco(String texto) {
         return Endereco.fromArquivo(texto);
     }

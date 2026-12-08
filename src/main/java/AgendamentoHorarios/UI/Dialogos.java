@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
 
-/** Caixas de diálogo (JOptionPane) usadas pelo menu. Cancelar um diálogo lança OperacaoCancelada. */
+
 class Dialogos {
 
     static final DateTimeFormatter DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
@@ -19,7 +19,7 @@ class Dialogos {
 
     private static final String TITULO = "Agendamento de Horários";
 
-    /** O usuário fechou ou cancelou um diálogo: a operação em andamento deve ser abandonada. */
+
     static class OperacaoCancelada extends RuntimeException {
         OperacaoCancelada() {
             super("Operação cancelada.", null, false, false);
@@ -94,7 +94,7 @@ class Dialogos {
         JOptionPane.showMessageDialog(null, mensagem, TITULO, JOptionPane.ERROR_MESSAGE);
     }
 
-    /** Mostra um texto longo com barra de rolagem. */
+
     void mostrarTexto(String titulo, String conteudo) {
         JTextArea area = new JTextArea(conteudo);
         area.setEditable(false);

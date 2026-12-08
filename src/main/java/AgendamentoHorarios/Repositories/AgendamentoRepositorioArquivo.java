@@ -95,7 +95,7 @@ public class AgendamentoRepositorioArquivo implements AgendamentoRepositorio {
         }
     }
 
-    /** Ignora linhas malformadas, com data inválida ou de cliente que não existe mais. */
+
     private Optional<HorarioAgd> converter(String linha) {
         String[] p = linha.split(SEPARADOR_CAMPO, -1);
         if (p.length != TOTAL_CAMPOS) {
