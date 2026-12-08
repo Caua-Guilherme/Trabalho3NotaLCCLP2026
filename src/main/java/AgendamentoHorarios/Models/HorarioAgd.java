@@ -1,9 +1,8 @@
 package AgendamentoHorarios.Models;
-
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
-public class HorarioAgd {
+public class HorarioAgd implements Comparable<HorarioAgd> {
     private static final DateTimeFormatter DATA_HORA = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
     private static final DateTimeFormatter HORA = DateTimeFormatter.ofPattern("HH:mm");
 
@@ -32,6 +31,11 @@ public class HorarioAgd {
 
     public String toArquivo() {
         return cliente.getCPF() + ";" + inicio + ";" + fim;
+    }
+
+    @Override
+    public int compareTo(HorarioAgd outro) {
+        return inicio.compareTo(outro.inicio);
     }
 
     @Override

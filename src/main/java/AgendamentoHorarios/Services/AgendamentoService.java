@@ -9,9 +9,8 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.ArrayList;
-import java.util.Comparator;
+import java.util.Collections;
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class AgendamentoService {
 
@@ -63,19 +62,27 @@ public class AgendamentoService {
     }
 
     public List<HorarioAgd> listarPorData(LocalDate data) {
-        return repositorio.listarTodos().stream()
-                .filter(h -> h.getInicio().toLocalDate().equals(data))
-                .sorted(Comparator.comparing(HorarioAgd::getInicio))
-                .collect(Collectors.toList());
+        List<HorarioAgd> resultado = new ArrayList<>();
+        for (HorarioAgd h : repositorio.listarTodos()) {
+            if (h.getInicio().toLocalDate().equals(data)) {
+                resultado.add(h);
+            }
+        }
+        Collections.sort(resultado);
+        return resultado;
     }
 
     public List<HorarioAgd> listarPorCliente(Cliente cliente) {
         LocalDateTime agora = LocalDateTime.now();
-        return repositorio.listarTodos().stream()
-                .filter(h -> h.getCliente().getCPF().equals(cliente.getCPF()))
-                .filter(h -> h.getFim().isAfter(agora))
-                .sorted(Comparator.comparing(HorarioAgd::getInicio))
-                .collect(Collectors.toList());
+        List<HorarioAgd> resultado = new ArrayList<>();
+        for (HorarioAgd h : repositorio.listarTodos()) {
+            if (h.getCliente().getCPF().equals(cliente.getCPF())
+                    && h.getFim().isAfter(agora)) {
+                resultado.add(h);
+            }
+        }
+        Collections.sort(resultado);
+        return resultado;
     }
 
     private void validarNaoPassou(LocalDateTime inicio) throws HorarioIndisponivelException {
@@ -103,7 +110,11 @@ public class AgendamentoService {
     }
 
     private boolean existeConflito(LocalDateTime inicio, LocalDateTime fim) {
-        return repositorio.listarTodos().stream()
-                .anyMatch(h -> h.conflitaCom(inicio, fim));
+        for (HorarioAgd h : repositorio.listarTodos()) {
+            if (h.conflitaCom(inicio, fim)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

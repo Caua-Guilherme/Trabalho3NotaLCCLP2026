@@ -7,9 +7,6 @@ import java.awt.Dimension;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.function.Function;
 
 
 class Dialogos {
@@ -76,14 +73,6 @@ class Dialogos {
             }
         }
         throw new OperacaoCancelada();
-    }
-
-    <T> T escolher(String pergunta, List<T> itens, Function<T, String> rotulo) {
-        List<String> rotulos = new ArrayList<>();
-        for (T item : itens) {
-            rotulos.add(rotulo.apply(item));
-        }
-        return itens.get(escolherIndice(pergunta, rotulos.toArray(new String[0])));
     }
 
     void info(String mensagem) {

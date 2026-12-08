@@ -62,8 +62,13 @@ public class AgendamentoRepositorioArquivo implements AgendamentoRepositorio {
     @Override
     public boolean removerPorCpf(String cpf) {
         String cpfNormalizado = Cliente.normalizarCpf(cpf);
-        boolean removeu = agendamentos.removeIf(
-                h -> h.getCliente().getCPF().equals(cpfNormalizado));
+        boolean removeu = false;
+        for (int i = agendamentos.size() - 1; i >= 0; i--) {
+            if (agendamentos.get(i).getCliente().getCPF().equals(cpfNormalizado)) {
+                agendamentos.remove(i);
+                removeu = true;
+            }
+        }
         if (removeu) {
             salvar();
         }
@@ -76,7 +81,10 @@ public class AgendamentoRepositorioArquivo implements AgendamentoRepositorio {
         }
         try {
             for (String linha : Files.readAllLines(arquivo, StandardCharsets.UTF_8)) {
-                converter(linha).ifPresent(agendamentos::add);
+                Optional<HorarioAgd> h = converter(linha);
+                if (h.isPresent()) {
+                    agendamentos.add(h.get());
+                }
             }
         } catch (IOException e) {
             throw new RepositorioException("Erro ao ler o arquivo de agendamentos.", e);
@@ -94,7 +102,6 @@ public class AgendamentoRepositorioArquivo implements AgendamentoRepositorio {
             throw new RepositorioException("Erro ao gravar o arquivo de agendamentos.", e);
         }
     }
-
 
     private Optional<HorarioAgd> converter(String linha) {
         String[] p = linha.split(SEPARADOR_CAMPO, -1);

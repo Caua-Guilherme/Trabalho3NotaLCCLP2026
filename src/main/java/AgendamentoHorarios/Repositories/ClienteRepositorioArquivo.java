@@ -1,7 +1,5 @@
 package AgendamentoHorarios.Repositories;
 
-
-
 import AgendamentoHorarios.Exceptions.RepositorioException;
 import AgendamentoHorarios.Models.Cliente;
 import AgendamentoHorarios.Models.Endereco;
@@ -49,9 +47,12 @@ public class ClienteRepositorioArquivo implements ClienteRepositorio {
     @Override
     public Optional<Cliente> buscarPorCpf(String cpf) {
         String cpfNormalizado = Cliente.normalizarCpf(cpf);
-        return clientes.stream()
-                .filter(c -> c.getCPF().equals(cpfNormalizado))
-                .findFirst();
+        for (Cliente c : clientes) {
+            if (c.getCPF().equals(cpfNormalizado)) {
+                return Optional.of(c);
+            }
+        }
+        return Optional.empty();
     }
 
     @Override
@@ -75,7 +76,10 @@ public class ClienteRepositorioArquivo implements ClienteRepositorio {
         }
         try {
             for (String linha : Files.readAllLines(arquivo, StandardCharsets.UTF_8)) {
-                converter(linha).ifPresent(clientes::add);
+                Optional<Cliente> c = converter(linha);
+                if (c.isPresent()) {
+                    clientes.add(c.get());
+                }
             }
         } catch (IOException e) {
             throw new RepositorioException("Erro ao ler o arquivo de clientes.", e);
@@ -93,7 +97,6 @@ public class ClienteRepositorioArquivo implements ClienteRepositorio {
             throw new RepositorioException("Erro ao gravar o arquivo de clientes.", e);
         }
     }
-
 
     private Optional<Cliente> converter(String linha) {
         String[] p = linha.split(SEPARADOR_CAMPO, -1);

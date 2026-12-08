@@ -20,15 +20,15 @@ import java.util.List;
 public class MenuDialogo {
 
     private static final String[] OPCOES = {
-        "Cadastrar cliente",
-        "Listar clientes",
-        "Consultar cliente",
-        "Remover cliente",
-        "Agendar horário",
-        "Ver agenda de um dia",
-        "Ver agendamentos de um cliente",
-        "Cancelar agendamento",
-        "Sair"
+            "Cadastrar cliente",
+            "Listar clientes",
+            "Consultar cliente",
+            "Remover cliente",
+            "Agendar horário",
+            "Ver agenda de um dia",
+            "Ver agendamentos de um cliente",
+            "Cancelar agendamento",
+            "Sair"
     };
     private static final int SAIR = OPCOES.length - 1;
 
@@ -130,8 +130,14 @@ public class MenuDialogo {
             dialogos.info("Não há horários livres em " + data.format(Dialogos.DATA) + ".");
             return;
         }
-        LocalDateTime inicio = dialogos.escolher("Horários livres em "
-                + data.format(Dialogos.DATA) + ":", livres, h -> h.format(Dialogos.HORA));
+
+        String[] rotulos = new String[livres.size()];
+        for (int i = 0; i < livres.size(); i++) {
+            rotulos[i] = livres.get(i).format(Dialogos.HORA);
+        }
+        int indice = dialogos.escolherIndice("Horários livres em "
+                + data.format(Dialogos.DATA) + ":", rotulos);
+        LocalDateTime inicio = livres.get(indice);
 
         HorarioAgd h = agendamentos.agendar(cliente, inicio);
         dialogos.info("Agendado: " + cliente.getNome() + " em "
@@ -148,8 +154,8 @@ public class MenuDialogo {
         StringBuilder sb = new StringBuilder();
         for (HorarioAgd h : lista) {
             sb.append(h.getInicio().format(Dialogos.HORA)).append(" - ")
-              .append(h.getFim().format(Dialogos.HORA)).append(" | ")
-              .append(h.getCliente().getNome()).append('\n');
+                    .append(h.getFim().format(Dialogos.HORA)).append(" | ")
+                    .append(h.getCliente().getNome()).append('\n');
         }
         dialogos.mostrarTexto("Agenda de " + data.format(Dialogos.DATA), sb.toString());
     }
@@ -175,7 +181,14 @@ public class MenuDialogo {
             dialogos.info("Nenhum agendamento futuro para cancelar.");
             return;
         }
-        HorarioAgd escolhido = dialogos.escolher("Qual agendamento cancelar?", lista, this::descrever);
+
+        String[] rotulos = new String[lista.size()];
+        for (int i = 0; i < lista.size(); i++) {
+            rotulos[i] = descrever(lista.get(i));
+        }
+        int indice = dialogos.escolherIndice("Qual agendamento cancelar?", rotulos);
+        HorarioAgd escolhido = lista.get(indice);
+
         if (dialogos.confirmar("Cancelar o agendamento de " + descrever(escolhido) + "?")) {
             agendamentos.cancelar(escolhido);
             dialogos.info("Agendamento cancelado.");

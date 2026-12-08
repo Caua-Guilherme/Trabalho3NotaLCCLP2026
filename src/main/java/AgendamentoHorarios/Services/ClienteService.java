@@ -9,7 +9,7 @@ import AgendamentoHorarios.Models.Telefone;
 import AgendamentoHorarios.Repositories.ClienteRepositorio;
 
 import java.util.List;
-import java.util.stream.Collectors;
+import java.util.Optional;
 
 public class ClienteService implements MinhaCentralDeClientes {
 
@@ -43,9 +43,14 @@ public class ClienteService implements MinhaCentralDeClientes {
         if (telefones.isEmpty()) {
             return "Nenhum telefone cadastrado.";
         }
-        return telefones.stream()
-                .map(Telefone::getNumero)
-                .collect(Collectors.joining(", "));
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < telefones.size(); i++) {
+            if (i > 0) {
+                sb.append(", ");
+            }
+            sb.append(telefones.get(i).getNumero());
+        }
+        return sb.toString();
     }
 
     @Override
@@ -71,7 +76,10 @@ public class ClienteService implements MinhaCentralDeClientes {
     }
 
     public Cliente buscarPorCpf(String cpf) throws ClienteNaoExisteException {
-        return repositorio.buscarPorCpf(cpf)
-                .orElseThrow(() -> new ClienteNaoExisteException("Cliente não encontrado."));
+        Optional<Cliente> cliente = repositorio.buscarPorCpf(cpf);
+        if (cliente.isEmpty()) {
+            throw new ClienteNaoExisteException("Cliente não encontrado.");
+        }
+        return cliente.get();
     }
 }
