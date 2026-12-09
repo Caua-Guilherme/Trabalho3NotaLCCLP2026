@@ -58,7 +58,7 @@ public class Cliente {
         Cliente cliente = (Cliente) o;
         return Objects.equals(cpf, cliente.cpf);
     }
-//hashcode bacana e equals() maneiro
+
     @Override
     public int hashCode() {
         return Objects.hashCode(cpf);
