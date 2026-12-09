@@ -2,6 +2,7 @@ package AgendamentoHorarios.Models;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class Cliente {
     private String nome;
@@ -50,4 +51,17 @@ public class Cliente {
                 ", email='" + email + '\'' +
                 '}';
     }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Cliente cliente = (Cliente) o;
+        return Objects.equals(cpf, cliente.cpf);
+    }
+//hashcode bacana e equals() maneiro
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(cpf);
+    }
 }
+
